@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Private Travel - DreamWay Travels</title>
+  <link rel="stylesheet" href="Tstyle.css">
+  <script>
+    function showPayment() {
+      document.getElementById("payment-section").style.display = "block";
+    }
+    function confirmPayment() {
+      alert("✅ Payment successful! Your private trip booking is confirmed.");
+      document.getElementById("booking-form").reset();
+      document.getElementById("payment-section").style.display = "none";
+    }
+  </script>
+</head>
+<body>
+
+  <header class="header">
+    <h1>Private Travel</h1>
+    <p>Your Luxury Journey, Tailored Just for You ✨</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="Destinations.html">Destinations</a>
+    <a href="private.html">Private Travel</a>
+    <a href="public.html">Public Travel</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <section class="section">
+    <h2>Why Choose Private Travel?</h2>
+    <p>
+      Enjoy India’s dream destinations with **comfort, safety and exclusivity**.  
+      Personal **agent + premium vehicle + verified driver** just for you.
+    </p>
+
+    <div class="plans">
+      <div class="plan"><h3>🚘 Premium Car</h3><p>AC SUV / Sedan with polite chauffeur.</p></div>
+      <div class="plan"><h3>🛡️ Privacy</h3><p>Only you & your close ones.</p></div>
+      <div class="plan"><h3>🗺️ Custom Plan</h3><p>Travel your way.</p></div>
+      <div class="plan"><h3>✨ 24/7 Support</h3><p>Always by your side.</p></div>
+    </div>
+
+    <h2>Book Your Private Journey</h2>
+    <form class="form" id="booking-form" onsubmit="event.preventDefault(); showPayment();">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" placeholder="Enter your name" required>
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" placeholder="Enter your email" required>
+
+      <label for="destination">Preferred Destination</label>
+      <input type="text" id="destination" placeholder="e.g. Goa, Kashmir, Kerala" required>
+
+      <label for="date">Travel Date</label>
+      <input type="date" id="date" required>
+
+      <button type="submit">Proceed to Payment</button>
+    </form>
+
+    <!-- Payment Section -->
+    <div id="payment-section" style="display:none; text-align:center; margin-top:20px;">
+      <h3>Complete Payment to Confirm Booking</h3>
+      <p>Scan the QR below to pay securely via UPI</p>
+      <img src="https://api.qrserver.com/v1/create-qr-code/?data=upi://pay?pa=yourupi@upi&amount=5000&size=200x200" alt="UPI QR" style="margin:15px; border:2px solid #2b6777; border-radius:10px;">
+      <br>
+      <button onclick="confirmPayment()">✅ I Have Paid</button>
+    </div>
+
+  </section>
+
+  <footer>
+    <p>© 2025 DreamWay Travels | Travel Like Royalty 👑</p>
+  </footer>
+
+</body>
+</html>

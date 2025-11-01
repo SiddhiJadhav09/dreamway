@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Public Travel - DreamWay Travels</title>
+  <link rel="stylesheet" href="Tstyle.css">
+  <script>
+    function showPayment() {
+      document.getElementById("payment-section").style.display = "block";
+    }
+    function confirmPayment() {
+      alert("✅ Payment successful! Your group trip booking is confirmed.");
+      document.getElementById("booking-form").reset();
+      document.getElementById("payment-section").style.display = "none";
+    }
+  </script>
+</head>
+<body>
+
+  <header class="header">
+    <h1>Public Travel</h1>
+    <p>Explore, Connect & Make Memories with New Friends 🌍</p>
+  </header>
+
+   <nav>
+    <a href="index.html">Home</a>
+    <a href="Destinations.html">Destinations</a>
+    <a href="private.html">Private Travel</a>
+    <a href="public.html">Public Travel</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <section class="section">
+    <h2>Why Join Public Travel?</h2>
+    <p>
+      Perfect for solo travelers who want to **meet new people, enjoy group fun & travel affordably**.  
+      Share your laughter, activities, and unforgettable memories.
+    </p>
+
+    <div class="plans">
+      <div class="plan"><h3>👥 Meet People</h3><p>New friends & networking.</p></div>
+      <div class="plan"><h3>🚍 Group Travel</h3><p>Comfortable AC buses / tempo.</p></div>
+      <div class="plan"><h3>🎉 Fun</h3><p>Games, music & activities.</p></div>
+      <div class="plan"><h3>💸 Affordable</h3><p>Value for money trips.</p></div>
+    </div>
+
+    <h2>Join a Group Tour</h2>
+    <form class="form" id="booking-form" onsubmit="event.preventDefault(); showPayment();">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" placeholder="Enter your name" required>
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" placeholder="Enter your email" required>
+
+      <label for="group">Choose Group Tour</label>
+      <select id="group" required>
+        <option value="">-- Select Tour --</option>
+        <option value="goa">Goa Beaches</option>
+        <option value="ladakh">Ladakh Adventure</option>
+        <option value="jaipur">Jaipur Heritage</option>
+        <option value="kerala">Kerala Backwaters</option>
+      </select>
+
+      <label for="date">Travel Date</label>
+      <input type="date" id="date" required>
+
+      <button type="submit">Proceed to Payment</button>
+    </form>
+
+    <!-- Payment Section -->
+    <div id="payment-section" style="display:none; text-align:center; margin-top:20px;">
+      <h3>Complete Payment to Confirm Booking</h3>
+      <p>Scan the QR below to pay securely via UPI</p>
+      <img src="https://api.qrserver.com/v1/create-qr-code/?data=upi://pay?pa=yourupi@upi&amount=2000&size=200x200" alt="UPI QR" style="margin:15px; border:2px solid #2b6777; border-radius:10px;">
+      <br>
+      <button onclick="confirmPayment()">✅ I Have Paid</button>
+    </div>
+
+  </section>
+
+  <footer>
+    <p>© 2025 DreamWay Travels | Travel, Laugh & Connect 🤝</p>
+  </footer>
+
+</body>
+</html>

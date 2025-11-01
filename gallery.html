@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Gallery - DreamWay Travels</title>
+  <link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <h1>Travel Gallery</h1>
+    <p>Memories from Dream Destinations 📸</p>
+  </header>
+
+  <!-- Navbar -->
+     <nav>
+    <a href="index.html">Home</a>
+    <a href="Destinations.html">Destinations</a>
+    <a href="private.html">Private Travel</a>
+    <a href="public.html">Public Travel</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <!-- Gallery Section -->
+  <section class="gallery">
+            <figure>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjDN9nmMTcsJ0ezL8EdyZQeSSITGQ9r7NdaQh30ISIFNCvn9FpXN_9gqJJKFN4nxjLqXg&usqp=CAU" alt="Goa Beaches">
+                <figcaption>Goa Beaches</figcaption>
+            </figure>
+            <figure>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFmDUJCxzeVHnXAh0u8CN0_XdZ-UFkZdPkUQ&s" alt="Taj Mahal-Agra">
+                <figcaption> Taj Mahal-Agra</figcaption>
+            </figure>
+            <figure>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRobjqP-iEmDnakZa9JmYsEWShnsswi1Nsqtw&s" alt="Ladakh Mountains">
+                <figcaption>Ladakh Mountains</figcaption>
+            </figure>
+            <figure>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRr7d9qbsCqufY69pY976mdVPs6lvFw_RceVg&s" alt=" Backwater-Kerala">
+                <figcaption> Backwater-Kerala</figcaption>
+            </figure>
+            <figure>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTaJFU3S5AvBXG1Oa4K8kvOyvx9CVTvfU-s6g&s" alt="Pink city-Jaipur">
+                <figcaption>Pink city-Jaipur</figcaption>
+            </figure>
+            <figure>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShyBi92onwrxPeIjIMqphyON8DvUyxi2qoBw&s" alt="Heavenly Kashmir">
+                <figcaption> Heavenly Kashmir</figcaption>
+            </figure>
+        <figure>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZFxmcRIcR86OrNJ8Z7OKz8pjT3tjDmtBmXQ&s" alt="Snowy Manali">
+                <figcaption> Snowy Manali</figcaption>
+            </figure>
+            <figure>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5Z9BCE5Q6E44NymqBg2XKUwkiFuAh6FU8Xw&s " alt="Ansaman Islands">
+                <figcaption>Ansaman Islands</figcaption>
+            </figure>
+            <figure>
+                <img src="https://media.istockphoto.com/id/1134669000/photo/young-people-enjoyinh-whitewater-river-rafting-in-river-ganges-rishikesh-india.jpg?s=612x612&w=0&k=20&c=5ARzZ5rt9ROM_XFXUkHqSpqxqwGRRm25Rtpbj9fHzjo=" alt=" Rishikesh-River Rafting">
+                <figcaption>Rishikesh-River Rafting</figcaption>
+            </figure>
+            <figure>
+                <img src="https://media.tacdn.com/media/attractions-splice-spp-674x446/07/ad/f4/8c.jpg" alt="Mysore Palace">
+                <figcaption>Mysore Palace</figcaption>
+            </figure>
+            <figure>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsWJLlYECe6tgxoLZ_XM76F3YWtw9tUohVaw&s" alt="Varanasi Ghats">
+                <figcaption>Varanasi Ghats</figcaption>
+            </figure>
+            <figure>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3ds9tr11zzVwUDxcvefkWqEQQeqluwghVl2Gbza9jlTivu7Py1NlG2t94qn-8Piquqvo&usqp=CAU" alt="Darjeeling Tea Gardens">
+                <figcaption>Darjeeling Tea Gardens</figcaption>
+            </figure>
+        </section>
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox">
+    <span class="close">&times;</span>
+    <img class="lightbox-content" id="lightbox-img">
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 DreamWay Travels | Memories that Last Forever</p>
+  </footer>
+
+  <script>
+    // Lightbox functionality
+    const galleryImages = document.querySelectorAll('.gallery img');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const closeBtn = document.querySelector('.close');
+
+    galleryImages.forEach(img => {
+      img.addEventListener('click', () => {
+        lightbox.style.display = 'flex';
+        lightboxImg.src = img.src;
+      });
+    });
+
+    closeBtn.addEventListener('click', () => {
+      lightbox.style.display = 'none';
+    });
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target !== lightboxImg) {
+        lightbox.style.display = 'none';
+      }
+    });
+  </script>
+
+</body>
+</html>
